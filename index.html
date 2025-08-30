@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Online Store</title>
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>My Mini Online Store</h1>
+
+  <div class="store">
+    <h2>Skincare Product</h2>
+    <div class="products">
+      <div class="product">
+    <img src="portrait-woman-doing-her-beauty-regimen-skincare-routine.jpg" alt="Facial Serum">
+        <span> Facial Serum - ₵250</span>
+    <input type="number" id="qty-serum" min="1" value="1" style="width:50px;margin-bottom:8px;" />
+    <button onclick="addToCart('Facial Serum', 250, document.getElementById('qty-serum').value)">Add to Cart</button>
+      </div>
+      <div class="product">
+    <img src="bottles-cosmetics-sponge.jpg" alt="Moisturizer">
+        <span>Moisturizer - ₵660</span>
+    <input type="number" id="qty-moist" min="1" value="1" style="width:50px;margin-bottom:8px;" />
+    <button onclick="addToCart('Moisturizer', 660, document.getElementById('qty-moist').value)">Add to Cart</button>
+      </div>
+      <div class="product">
+    <img src="composition-brown-background-nature-products-with-coconut.jpg" alt="Body Scrub">
+        <span>Body Scrub - ₵120</span>
+    <input type="number" id="qty-scrub" min="1" value="1" style="width:50px;margin-bottom:8px;" />
+    <button onclick="addToCart('Body Scrub', 120, document.getElementById('qty-scrub').value)">Add to Cart</button>
+      </div>
+      <div class="product">
+    <img src="skincare-cream-product-different-skin-tones.jpg" alt="Body Cream">
+        <span>Body Cream - ₵300</span>
+    <input type="number" id="qty-cream" min="1" value="1" style="width:50px;margin-bottom:8px;" />
+    <button onclick="addToCart('Body Cream', 300, document.getElementById('qty-cream').value)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total">Total: ₵<span id="total">0</span></div>
+    <button id="proceedBtn" style="width:100%;margin-top:20px;">Proceed to Payment</button>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;padding:30px 20px;border-radius:10px;max-width:350px;margin:auto;box-shadow:0 8px 32px rgba(0,0,0,0.18);text-align:center;">
+      <h3>Payment</h3>
+      <p>Enter your payment details to complete your order.</p>
+      <input type="text" placeholder="Card Number" style="width:90%;margin-bottom:10px;padding:8px;border-radius:5px;border:1px solid #ccc;" /><br>
+      <input type="text" placeholder="Name on Card" style="width:90%;margin-bottom:10px;padding:8px;border-radius:5px;border:1px solid #ccc;" /><br>
+      <input type="text" placeholder="Expiry (MM/YY)" style="width:43%;margin-bottom:10px;padding:8px;border-radius:5px;border:1px solid #ccc;" />
+      <input type="text" placeholder="CVV" style="width:43%;margin-bottom:10px;padding:8px;border-radius:5px;border:1px solid #ccc;" /><br>
+      <button onclick="completePayment()" style="width:100%;margin-top:10px;">Pay Now</button>
+      <button onclick="closeModal()" style="width:100%;margin-top:10px;background:#eee;color:#333;">Cancel</button>
+    </div>
+  </div>
+  </div>
+
+  <!-- Link external JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
